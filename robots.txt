@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://minhduy6868.github.io/contractcraft-lite/sitemap.xml

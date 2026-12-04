@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ContractCraft Lite — Free Offline Freelance SOW &amp; E-Signature Generator</title>
+  <meta name="description" content="Free offline HTML/JS freelance Statement of Work (SOW) generator with HTML5 canvas signature pad and clean A4 PDF export.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://minhduy6868.github.io/contractcraft-lite/demo/">
+  <meta property="og:title" content="ContractCraft Lite — Free Offline Freelance Contract &amp; Signature Tool">
+  <meta property="og:description" content="Draft a clean Statement of Work, sign directly in your browser with HTML5 Canvas, and export an A4 PDF with zero sign-up.">
+  <meta property="og:image" content="https://minhduy6868.github.io/contractcraft-lite/assets/contractcraft-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=Newsreader:ital,wght@0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand-lockup">
+      <span class="brand-mark">C</span>
+      <div>
+        <span class="brand-name">ContractCraft <span class="brand-tier">Lite</span></span>
+        <span class="brand-note">Free Offline SOW &amp; Signature Generator</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-export-json">Export JSON</button>
+      <button type="button" class="btn btn-secondary btn-sm" id="btn-reset">Reset</button>
+      <a href="https://payhip.com/b/fgPjn" target="_blank" rel="noopener" class="btn btn-secondary btn-sm" data-pro-url>Get Full Studio Suite</a>
+      <button type="button" class="btn btn-primary btn-sm" id="btn-export-pdf">Export A4 PDF</button>
+    </div>
+  </header>
+
+  <main class="split-workspace">
+    <section class="editor-column no-print">
+      <div class="form-card">
+        <h2>Agreement Details</h2>
+        <div class="grid-2">
+          <div class="field"><label for="in-ref">Reference #</label><input type="text" id="in-ref" class="input mono"></div>
+          <div class="field"><label for="in-date">Effective Date</label><input type="date" id="in-date" class="input tabular"></div>
+        </div>
+        <div class="field"><label for="in-title">Project Title</label><input type="text" id="in-title" class="input"></div>
+        <div class="grid-2">
+          <div class="field"><label for="in-currency">Currency</label>
+            <select id="in-currency" class="input">
+              <option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option><option value="VND">VND (₫)</option>
+            </select>
+          </div>
+          <div class="field"><label for="in-fee">Project Fee</label><input type="number" id="in-fee" class="input tabular" min="0" step="1"></div>
+        </div>
+      </div>
+
+      <div class="form-card">
+        <h2>Parties &amp; Deliverables</h2>
+        <div class="grid-2">
+          <div class="field"><label for="in-prov">Provider Name / Studio</label><input type="text" id="in-prov" class="input"></div>
+          <div class="field"><label for="in-prov-email">Provider Email</label><input type="email" id="in-prov-email" class="input"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label for="in-cli-comp">Client Company</label><input type="text" id="in-cli-comp" class="input"></div>
+          <div class="field"><label for="in-cli-name">Client Signer</label><input type="text" id="in-cli-name" class="input"></div>
+        </div>
+        <div class="field"><label for="in-scope">Scope &amp; Deliverables</label><textarea id="in-scope" class="input" rows="3"></textarea></div>
+        <div class="field"><label for="in-terms">Payment &amp; IP Terms</label><textarea id="in-terms" class="input" rows="3"></textarea></div>
+      </div>
+
+      <div class="form-card">
+        <div class="card-header-row">
+          <h2>Draw Provider Signature</h2>
+          <button type="button" class="btn btn-secondary btn-xs" id="btn-clear-sig">Clear</button>
+        </div>
+        <canvas id="sig-canvas" class="sig-canvas" width="420" height="110"></canvas>
+        <div class="field" style="margin-top:8px;">
+          <label for="in-typed-sig">Or Type Signature</label>
+          <input type="text" id="in-typed-sig" class="input">
+        </div>
+      </div>
+
+      <aside class="pro-callout">
+        <div class="pro-callout-head">
+          <strong>Need 5 Templates, Kill-Fee Clauses &amp; Saved History?</strong>
+          <span class="price-tag">FOLIODESK40</span>
+        </div>
+        <p>ContractCraft Pro includes Web Dev, Design Retainer, SOW, Mutual NDA &amp; Consulting agreements, smart clause toggles, dual signatures, and full local history. Pair it with FolioDesk Pro for invoicing (<a href="https://minhduy6868.github.io/foliodesk-lite/" target="_blank" rel="noopener">try FolioDesk free</a>).</p>
+        <div class="pro-callout-actions">
+          <a href="https://payhip.com/b/fgPjn" target="_blank" rel="noopener" class="btn btn-primary btn-sm" data-pro-url>Get FolioDesk Pro ($11.40 w/ FOLIODESK40)</a>
+        </div>
+      </aside>
+    </section>
+
+    <section class="preview-column">
+      <div class="preview-bar no-print">
+        <span class="preview-bar-title">Live A4 Legal Print Preview</span>
+        <span class="save-status" id="save-status">Saved locally</span>
+      </div>
+      <div class="paper-stage" id="paper-stage">
+        <div id="contract-sheet" class="document-sheet"></div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
